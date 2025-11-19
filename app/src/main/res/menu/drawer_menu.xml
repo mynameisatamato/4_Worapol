@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/aboutFragment"
+        android:icon="@drawable/ic_about"
+        android:title="@string/เกี่ยวกับฉัน"/>
+    <item
+        android:id="@+id/serviceFragment"
+        android:icon="@drawable/ic_service"
+        android:title="@string/บริการ"/>
+    <item
+        android:id="@+id/settingFragment"
+        android:icon="@drawable/ic_setting"
+        android:title="@string/ตั้งค่า"/>
+    <item
+        android:id="@+id/nav_signout"
+        android:icon="@drawable/ic_signout"
+        android:title="ออกจากระบบ"/>
+
+</menu>

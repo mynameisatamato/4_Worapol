@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">PSCmenu</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="หน้าหลัก">หน้าหลัก</string>
+    <string name="สินค้า">สินค้า</string>
+    <string name="เพิ่มสินค้า">เพิ่มสินค้า</string>
+    <string name="แจ้งเตือน">แจ้งเตือน</string>
+    <string name="บัญชีของฉัน">บัญชีของฉัน</string>
+    <string name="เกี่ยวกับฉัน">เกี่ยวกับฉัน</string>
+    <string name="บริการ">บริการ</string>
+    <string name="ตั้งค่า">ตั้งค่า</string>
+</resources>
