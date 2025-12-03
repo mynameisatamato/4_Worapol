@@ -6,7 +6,6 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import androidx.drawerlayout.widget.DrawerLayout
 import androidx.navigation.NavController
 import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.ui.AppBarConfiguration
@@ -14,21 +13,15 @@ import androidx.navigation.ui.NavigationUI
 import androidx.navigation.ui.setupActionBarWithNavController
 import androidx.navigation.ui.setupWithNavController
 import com.google.android.material.bottomnavigation.BottomNavigationView
-import com.google.android.material.navigation.NavigationView
 import com.worapol.pscmenu.R
 
 class MainActivity : AppCompatActivity() {
-    //สร้างตัวแปลไว้ทำงานกับ view Binging
+    // ตัดตัวแปรที่เกี่ยวข้องกับ DrawerLayout และ NavigationView ออกไป
     lateinit var navController: NavController
     lateinit var appBarConfiguration: AppBarConfiguration
     lateinit var navHostFragment: NavHostFragment
     lateinit var mainToolbar: Toolbar
-    lateinit var mainDrawerLayout: DrawerLayout
-    lateinit var mainNavigationView: NavigationView
     lateinit var mainBottomNavigationView: BottomNavigationView
-
-
-
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -40,38 +33,37 @@ class MainActivity : AppCompatActivity() {
             insets
         }
 
-        //ทำการ  Finde View
+        // ทำการ Finde View
         mainToolbar = findViewById(R.id.main_toolbar)
-        mainDrawerLayout = findViewById(R.id.drawer_layout)
-        mainNavigationView = findViewById(R.id.main_navigation_view)
+        // ตรวจสอบ ID ของ BottomNavigationView ให้ตรงกับ XML ของคุณ
         mainBottomNavigationView = findViewById(R.id.main_bottom_navigation_veiw)
 
-        //กำหนดค่าเริ่มต้นให้กับ navcontroller
+        // กำหนดค่าเริ่มต้นให้กับ navcontroller
+        // ตรวจสอบ ID ของ NavHostFragment ให้ตรงกับ XML ของคุณ
         navHostFragment = supportFragmentManager.findFragmentById(R.id.main_nav_host) as NavHostFragment
         navController = navHostFragment.navController
 
-        //กำหนด appBar
+        // กำหนด appBar
+        // **ตัด .setOpenableLayout(mainDrawerLayout) ออกไป**
         appBarConfiguration = AppBarConfiguration.Builder(
             R.id.homeFragment,
             R.id.productFragment,
-            R.id.addproductFregment,
-            R.id.notificationFragment,
             R.id.accountfregment
-        ).setOpenableLayout(mainDrawerLayout).build()
+        ).build() // สังเกตว่าไม่มี .setOpenableLayout() แล้ว
 
-        //เรียกการทำงานกับ Toolbar
+        // เรียกการทำงานกับ Toolbar
         setSupportActionBar(mainToolbar)
-       setupActionBarWithNavController(navController,appBarConfiguration)
+        setupActionBarWithNavController(navController, appBarConfiguration)
 
-        //เรียกใช้งานเมนูด้านข้าง
-        mainNavigationView.setupWithNavController(navController)
+        // **ตัดส่วนนี้ออกไปเพราะไม่มีเมนูด้านข้างแล้ว**
+        // mainNavigationView.setupWithNavController(navController)
 
-        //เรียกใช้งานเมนูด้านล่าง
+        // เรียกใช้งานเมนูด้านล่าง
         mainBottomNavigationView.setupWithNavController(navController)
-
-
     }
+
     override fun onSupportNavigateUp(): Boolean {
-        return NavigationUI.navigateUp(navController,appBarConfiguration)
+        // ยังคงใช้ NavigationUI.navigateUp เพื่อรองรับปุ่ม Back/Up ใน AppBar
+        return NavigationUI.navigateUp(navController, appBarConfiguration)
     }
 }

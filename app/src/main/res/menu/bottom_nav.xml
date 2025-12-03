@@ -2,26 +2,16 @@
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <item
         android:id="@+id/homeFragment"
-        android:icon="@drawable/ic_home"
-        android:title="@string/หน้าหลัก"/>
+        android:icon="@drawable/ic_product"
+        android:title="product"/>
 
     <item
         android:id="@+id/productFragment"
-        android:icon="@drawable/ic_product"
-        android:title="@string/สินค้า"/>
-
-    <item
-        android:id="@+id/addproductFregment"
-        android:icon="@drawable/ic_add"
-        android:title="@string/เพิ่มสินค้า"/>
-
-    <item
-        android:id="@+id/notificationFragment"
-        android:icon="@drawable/ic_notification"
-        android:title="@string/แจ้งเตือน"/>
+        android:icon="@drawable/history"
+        android:title="history"/>
 
     <item
         android:id="@+id/accountfregment"
         android:icon="@drawable/ic_account"
-        android:title="@string/บัญชีของฉัน"/>
+        android:title="account"/>
 </menu>
